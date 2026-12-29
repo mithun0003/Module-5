@@ -36,17 +36,26 @@ class Calculation2:
 
 class Derived(Calculation1, Calculation2):
     def Division(self, a, b):
-        return a / b
+        if b != 0:
+            return a / b
+        else:
+            return "Error: Division by zero"
 
-num1 = int(input("Enter first number: "))
-num2 = int(input("Enter second number: "))
+a = int(input())
+b = int(input())
+obj = Derived()
 
-d = Derived()
-print("Addition:", d.Summation(num1, num2))
-print("Subtraction:", d.Subtraction(num1, num2))
-print("Division:", d.Division(num1, num2))
+print(obj.Summation(a, b))
+print(obj.Subtraction(a, b))
+print(obj.Division(a, b))
+
+
 ```
-
 ## Output Example
 
-![Output](Question-5.png)
+![image](https://github.com/user-attachments/assets/b75ce811-4818-4963-b103-e1d19a9e9e94)
+
+## Result
+
+Thus the program demonstrates **multiple inheritance** by performing basic arithmetic operations — Addition, Subtraction, and Division — using three classes has been executed successfully.
+
