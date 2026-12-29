@@ -20,24 +20,27 @@ The program defines a class `Demo` with:
 4. Outside the class:
    - Create an instance of the `Demo` class.
    - Delete the object using the `del` keyword.
+
 ## Program
 
-```
+```python
 class Demo:
     def __init__(self):
-        self.status="Alive"
-        print(self.status)
+        print("Hello World!")
+
     def __del__(self):
-        print("Object is destroyed")
-d=Demo()
-del d
+        print("Hello from the __del__ method.")
+
+# Create and delete the object
+obj = Demo()
+del obj
 ```
 
 ## 🧪 Output
-Alive
-Object is destroyed
+
+![image](https://github.com/user-attachments/assets/fe8909b3-2c63-4530-a185-5c36adea11d8)
 
 ## Result
-Thus the program ran successfully and output was verified
 
+Thus the program demonstrates how to implement a destructor in Python using a simple class has been executed successfully.
 
