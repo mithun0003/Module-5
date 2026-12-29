@@ -32,94 +32,74 @@ To write a Python program that uses **Hierarchical Inheritance** to input and di
 
 ## Program
 
-```
-# Base class
+```python
+
 class Details:
-    def __init__(self, name, age):
-        self.name = name
-        self.age = age
+    def __init__(self):
+        self.__id="<No Id>"
+        self.__name="<No Name>"
+        self.__gender="<No Gender>"
+    def setData(self,id,name,gender):
+        self.__id=id
+        self.__name=name
+        self.__gender=gender
+    def showData(self):
+        print("Id: ",self.__id)
+        print("Name: ", self.__name)
+        print("Gender: ", self.__gender)
 
-    def getName(self):
-        return self.name
+class Employee(Details): #Inheritance
+    def __init__(self):
+        self.__company="<No Company>"
+        self.__dept="<No Dept>"
+    def setEmployee(self,id,name,gender,comp,dept):
+        self.setData(id,name,gender)
+        self.__company=comp
+        self.__dept=dept
+    def showEmployee(self):
+        self.showData()
+        print("Hospital: ", self.__company)
+        print("Department: ", self.__dept)
 
-    def getAge(self):
-        return self.age
+class Patient(Details): #Inheritance
+    def __init__(self):
+        self.__hospital="<No Hospital>"
+        self.__dept="<No Dept>"
+    def setEmployee(self,id,name,gender,hos,dept):
+        self.setData(id,name,gender)
+        self.__hospital=hos
+        self.__dept=dept
+    def showEmployee(self):
+        self.showData()
+        print("Hospital: ", self.__hospital)
+        print("Department: ", self.__dept)
 
+id=int(input())
+name=input()
+gender=input()
+comp=input()
+dept=input()
+id1=int(input())
+nam=input()
+gen=input()
+hosp=input()
+dep=input()
 
-# Derived class 1
-class Employee(Details):
-    def __init__(self, name, age, employee_id, department):
-        super().__init__(name, age)
-        self.employee_id = employee_id
-        self.department = department
-
-    def getEmployeeDetails(self):
-        print("\nEmployee Details")
-        print("Name:", self.getName())
-        print("Age:", self.getAge())
-        print("Employee ID:", self.employee_id)
-        print("Department:", self.department)
-
-
-# Derived class 2
-class Patient(Details):
-    def __init__(self, name, age, patient_id, disease):
-        super().__init__(name, age)
-        self.patient_id = patient_id
-        self.disease = disease
-
-    def getPatientDetails(self):
-        print("\nPatient Details")
-        print("Name:", self.getName())
-        print("Age:", self.getAge())
-        print("Patient ID:", self.patient_id)
-        print("Disease:", self.disease)
-
-
-# Main program
-# Employee input
-ename = input("Enter Employee Name: ")
-eage = int(input("Enter Employee Age: "))
-eid = input("Enter Employee ID: ")
-edept = input("Enter Department: ")
-
-emp = Employee(ename, eage, eid, edept)
-
-# Patient input
-pname = input("\nEnter Patient Name: ")
-page = int(input("Enter Patient Age: "))
-pid = input("Enter Patient ID: ")
-disease = input("Enter Disease: ")
-
-pat = Patient(pname, page, pid, disease)
-
-# Display details
-emp.getEmployeeDetails()
-pat.getPatientDetails()
+print("Doctor Object")
+e=Employee()
+e.setEmployee(id,name,gender,comp,dept)
+e.showEmployee()
+print("\nPatient Object")
+d = Patient()
+d.setEmployee(id1, nam, gen, hosp, dep)
+d.showEmployee()
 ```
+
 ## Sample Output
-Enter Employee Name: Ravi
-Enter Employee Age: 30
-Enter Employee ID: E101
-Enter Department: IT
 
-Enter Patient Name: Sita
-Enter Patient Age: 25
-Enter Patient ID: P202
-Enter Disease: Fever
+![image](https://github.com/user-attachments/assets/45c89888-05d0-4b1f-ad2d-0e74a51cfb21)
 
-Employee Details
-Name: Ravi
-Age: 30
-Employee ID: E101
-Department: IT
-
-Patient Details
-Name: Sita
-Age: 25
-Patient ID: P202
-Disease: Fever
 ## Result
-Thus the program ran successfully and output was verified
 
+Thus the program that uses **Hierarchical Inheritance** to input and display **Employee** and **Patient** details hase been executed successfully.
 
